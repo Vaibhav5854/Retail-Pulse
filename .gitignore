@@ -1,0 +1,35 @@
+# --- Data: never commit (Kaggle terms do not allow redistribution, and files are large)
+data/raw/*
+data/processed/*
+data/synthetic/*
+data/external/*
+!data/*/.gitkeep
+*.parquet
+*.csv
+*.7z
+*.zip
+
+# --- Models and outputs
+models/*
+!models/.gitkeep
+reports/*.html
+
+# --- Secrets: never commit
+.env
+.kaggle/
+kaggle.json
+access_token
+
+# --- Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
