@@ -1,0 +1,35 @@
+# RetailPulse data settings. Every number here is a choice we made and can change.
+# Paths are relative to the repository root.
+
+favorita:
+  competition: favorita-grocery-sales-forecasting   # Kaggle competition slug
+  raw_dir: data/raw/favorita
+  processed_dir: data/processed/favorita
+
+  # --- Stores: World 1 = real Favorita stores in one city, like a dark-store network
+  city: Quito
+  n_stores: 10            # picked to cover every store type present in the city
+  store_nbrs: null        # or a fixed list, e.g. [44, 45, 46], to override the automatic pick
+
+  # --- Period: promotions are only recorded from 2014, so we start in 2015
+  start_date: "2015-01-01"
+  end_date: "2017-08-15"
+
+  # --- Products: families closest to quick commerce
+  families:
+    - BEVERAGES
+    - DAIRY
+    - BREAD/BAKERY
+    - EGGS
+    - PRODUCE
+    - GROCERY I
+    - FROZEN FOODS
+    - PERSONAL CARE
+    - CLEANING
+  n_items: 600
+  # Items are ranked using ONLY this first stretch of data, so we do not pick
+  # products because we already know how they sell in the future.
+  item_selection_end: "2015-12-31"
+
+  # --- Memory: rows read from train.csv at a time (about 5 million is fine on 16 GB RAM)
+  chunk_size: 5000000
