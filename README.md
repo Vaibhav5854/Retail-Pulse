@@ -15,25 +15,7 @@ A quick-commerce company runs many small dark stores in a city. Each one serves 
 | 1. Real benchmark | Corporación Favorita grocery sales (Kaggle, 2017), stores in Quito, 2015 to 2017 | **REAL** |
 | 2. Simulated city | Six dark stores in **Ranchi**, with hourly demand, Indian festivals, exam weeks and a 10-minute delivery radius | **SYNTHETIC** |
 
-Accuracy claims come only from World 1. Every result from World 2 is a simulation. Raw data is never stored in this repository, because the Kaggle terms don't allow redistribution.
-
-## Setup (Windows, conda)
-
-```
-conda env create -f environment.yml
-conda activate retailpulse
-```
-
-## Repository layout
-
-```
-config/      settings and assumptions (YAML)
-pipeline/    download, subset, clean, generate data
-database/    PostgreSQL schema
-docs/        design documents
-data/        local only, ignored by git
-tests/       pytest tests
-```
+Accuracy claims come only from World 1. Every result from World 2 is a simulation.
 
 ## Licence
 
