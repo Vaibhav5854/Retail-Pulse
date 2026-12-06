@@ -29,3 +29,96 @@ transfers:                 # moving stock between stores [ASSUMPTION]
   cost_per_km_inr: 12
   cost_per_unit_inr: 0.5   # handling
   max_units_per_trip: 600
+
+# ======================================================================
+# DEMAND SIMULATION (Step 9). Every number below is an ASSUMPTION, chosen
+# to be plausible and written down so it can be questioned and changed.
+# ======================================================================
+demand:
+  start_date: "2023-01-01"
+  end_date: "2025-12-31"
+  growth_per_year: 0.15        # quick commerce is growing: +15% demand per year
+  dispersion: 5                # noise: lower = more day-to-day randomness (negative binomial)
+  store_scale_reference_pop: 40000   # store size factor = sqrt(population / this), kept within 0.7..1.3
+
+  # Average units per day for ONE product of this category, at a "mixed" store,
+  # before any store, weekday, season or event effect.
+  base_units_per_day:
+    milk: 30
+    curd: 10
+    paneer: 5
+    butter: 4
+    eggs: 8
+    bread: 10
+    bakery: 3
+    fruits: 8
+    vegetables: 12
+    energy_drinks: 6
+    soft_drinks: 8
+    juices: 4
+    water: 10
+    coffee: 3
+    tea: 3
+    snacks: 10
+    biscuits: 8
+    instant_food: 6
+    chocolates: 6
+    sweets: 2
+    dry_fruits: 1.5
+    ice_cream: 4
+    frozen: 2
+    staples: 3
+    cleaning: 3
+    personal_care: 3
+
+  # How much more (or less) each store type buys of a category. Missing = 1.0.
+  store_type_mix:
+    college:     {energy_drinks: 2.5, coffee: 1.8, instant_food: 2.0, snacks: 1.6, biscuits: 1.4, soft_drinks: 1.4, chocolates: 1.3,
+                  milk: 0.6, staples: 0.3, cleaning: 0.4, vegetables: 0.5, fruits: 0.7, paneer: 0.6}
+    residential: {milk: 1.4, staples: 1.6, vegetables: 1.5, fruits: 1.3, cleaning: 1.4, personal_care: 1.3, eggs: 1.2, bread: 1.2,
+                  energy_drinks: 0.5, instant_food: 0.8}
+    office:      {coffee: 1.6, soft_drinks: 1.5, water: 1.6, snacks: 1.4, energy_drinks: 1.5,
+                  staples: 0.5, milk: 0.7, vegetables: 0.6, cleaning: 0.5}
+    mixed:       {}
+
+  # Month multipliers by category (1 = Jan ... 12 = Dec). Missing = 1.0.
+  seasons:
+    ice_cream:     {4: 1.6, 5: 2.0, 6: 1.8, 12: 0.6, 1: 0.6}
+    soft_drinks:   {4: 1.4, 5: 1.6, 6: 1.5}
+    water:         {4: 1.5, 5: 1.8, 6: 1.6}
+    juices:        {4: 1.3, 5: 1.5, 6: 1.4}
+    energy_drinks: {5: 1.2, 6: 1.2}
+    tea:           {12: 1.4, 1: 1.4, 2: 1.2}
+    coffee:        {12: 1.3, 1: 1.3}
+
+  # Festivals: REAL dates for 2023-2025, written out here so the project does
+  # not depend on any library's naming. Checked against the `holidays` Python
+  # library (v0.110, India / Jharkhand); Raksha Bandhan from public calendars.
+  # days_before = how many days the shopping build-up lasts before the festival.
+  festivals:
+    "Diwali":         {days_before: 5, effect: {sweets: 3.0, dry_fruits: 3.0, chocolates: 2.5, snacks: 1.6, staples: 1.2},
+                       dates: ["2023-11-12", "2024-10-31", "2025-10-20"]}
+    "Chhath Puja":    {days_before: 3, effect: {fruits: 2.5, staples: 1.5, sweets: 1.3},
+                       dates: ["2023-11-19", "2024-11-07", "2025-10-28"]}
+    "Holi":           {days_before: 3, effect: {sweets: 2.0, snacks: 1.5, soft_drinks: 1.5},
+                       dates: ["2023-03-08", "2024-03-25", "2025-03-14"]}
+    "Dussehra":       {days_before: 4, effect: {sweets: 1.8, snacks: 1.4},
+                       dates: ["2023-10-24", "2024-10-12", "2025-10-02"]}
+    "Id-ul-Fitr":     {days_before: 2, effect: {dry_fruits: 2.0, milk: 1.5, sweets: 1.5},
+                       dates: ["2023-04-22", "2024-04-11", "2025-03-31"]}
+    "Christmas":      {days_before: 3, effect: {bakery: 1.8, chocolates: 1.8},
+                       dates: ["2023-12-25", "2024-12-25", "2025-12-25"]}
+    "Raksha Bandhan": {days_before: 3, effect: {sweets: 2.5, chocolates: 3.0},
+                       dates: ["2023-08-30", "2024-08-19", "2025-08-09"]}
+
+  # Exam weeks: ONLY for stores with nearby_college = true. Periods are an
+  # ASSUMPTION (typical university calendar), month-day ranges every year.
+  exams:
+    periods: [["05-05", "05-25"], ["11-25", "12-15"]]
+    effect: {energy_drinks: 2.2, coffee: 1.7, instant_food: 1.6, snacks: 1.3, biscuits: 1.2}
+
+  # App-wide promotions: each product gets a few short offers per year.
+  promotions:
+    per_product_per_year: 6
+    length_days: 4
+    uplift: 1.35

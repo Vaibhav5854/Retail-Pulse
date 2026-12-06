@@ -1,6 +1,6 @@
 # Same libraries as environment.yml, for anyone not using conda.
 # Each later phase adds what it needs, so you always know why a library is here.
-pandas>=2.2
+pandas>=3.0,<4      # tested on 3.0 and 3.1
 numpy>=1.26
 pyarrow>=15.0       # fast, compact Parquet files
 pyyaml>=6.0         # read config/*.yaml
