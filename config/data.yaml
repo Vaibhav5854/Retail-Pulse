@@ -11,8 +11,11 @@ favorita:
   n_stores: 10            # picked to cover every store type present in the city
   store_nbrs: null        # or a fixed list, e.g. [44, 45, 46], to override the automatic pick
 
-  # --- Period: promotions are only recorded from 2014, so we start in 2015
-  start_date: "2015-01-01"
+  # --- Period: promotions are only recorded from 2014, and PRODUCE (fruit and
+  # vegetables) has almost no records before June 2015 (checked with
+  # pipeline.check_family_coverage). Starting in June 2015 means every family
+  # has complete data for the whole period: about 2.2 years.
+  start_date: "2015-06-01"
   end_date: "2017-08-15"
 
   # --- Products: families closest to quick commerce
@@ -29,6 +32,7 @@ favorita:
   n_items: 600
   # Items are ranked using ONLY this first stretch of data, so we do not pick
   # products because we already know how they sell in the future.
+  # Seven months (June to December 2015) of the same data for every family.
   item_selection_end: "2015-12-31"
 
   # --- Memory: rows read from train.csv at a time (about 5 million is fine on 16 GB RAM)

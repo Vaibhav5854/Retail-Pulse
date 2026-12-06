@@ -164,6 +164,10 @@ def build_subset(cfg: dict[str, Any], root: Path | None = None) -> dict[str, Any
     sales = sales[sales["item_nbr"].isin(top_items)].sort_values(
         ["store_nbr", "item_nbr", "date"]).reset_index(drop=True)
     chosen_items = candidates[candidates["item_nbr"].isin(top_items)].sort_values("item_nbr")
+    empty = sorted(set(candidates["family"]) - set(chosen_items["family"]))
+    if empty:
+        log.warning("These families got NO items: %s. Check them with "
+                    "python -m pipeline.check_family_coverage --family <NAME>", empty)
 
     # 5. Side tables for the same stores and dates
     tx = pd.read_csv(raw_dir / "transactions.csv", parse_dates=["date"])
