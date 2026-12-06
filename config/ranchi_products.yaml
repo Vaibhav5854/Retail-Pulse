@@ -1,0 +1,66 @@
+# World 2 product catalogue: 50 everyday quick-commerce products.
+# Names are GENERIC (no brands). Prices are APPROXIMATE Indian retail prices
+# chosen by hand [ASSUMPTION], not taken from any retailer's data.
+#   mrp:            maximum retail price printed on the pack (INR)
+#   sale_price:     price charged after the usual app discount (INR)
+#   margin_pct:     store margin on sale_price; procurement cost = sale_price * (1 - margin)
+#   shelf_life_days, perishable, weight_kg
+#   pattern_family: the REAL Favorita family whose demand shape this product borrows
+products:
+  # --- Beverages
+  - {id: RP001, name: "Energy drink 250 ml can",        category: energy_drinks, mrp: 125, sale_price: 115, margin_pct: 22, shelf_life_days: 270, perishable: false, weight_kg: 0.27, pattern_family: BEVERAGES}
+  - {id: RP002, name: "Energy drink 500 ml can",        category: energy_drinks, mrp: 199, sale_price: 185, margin_pct: 22, shelf_life_days: 270, perishable: false, weight_kg: 0.53, pattern_family: BEVERAGES}
+  - {id: RP003, name: "Cola 750 ml bottle",             category: soft_drinks,   mrp: 40,  sale_price: 38,  margin_pct: 18, shelf_life_days: 180, perishable: false, weight_kg: 0.78, pattern_family: BEVERAGES}
+  - {id: RP004, name: "Lemon soda 600 ml",              category: soft_drinks,   mrp: 40,  sale_price: 38,  margin_pct: 18, shelf_life_days: 180, perishable: false, weight_kg: 0.62, pattern_family: BEVERAGES}
+  - {id: RP005, name: "Mango drink 1 L",                category: juices,        mrp: 70,  sale_price: 65,  margin_pct: 20, shelf_life_days: 180, perishable: false, weight_kg: 1.05, pattern_family: BEVERAGES}
+  - {id: RP006, name: "Packaged water 1 L",             category: water,         mrp: 20,  sale_price: 20,  margin_pct: 25, shelf_life_days: 180, perishable: false, weight_kg: 1.02, pattern_family: BEVERAGES}
+  - {id: RP007, name: "Cold coffee 180 ml",             category: coffee,        mrp: 45,  sale_price: 42,  margin_pct: 20, shelf_life_days: 120, perishable: false, weight_kg: 0.20, pattern_family: BEVERAGES}
+  - {id: RP008, name: "Instant coffee 50 g jar",        category: coffee,        mrp: 190, sale_price: 175, margin_pct: 18, shelf_life_days: 540, perishable: false, weight_kg: 0.12, pattern_family: BEVERAGES}
+  - {id: RP009, name: "Tea leaves 250 g",               category: tea,           mrp: 150, sale_price: 140, margin_pct: 18, shelf_life_days: 365, perishable: false, weight_kg: 0.26, pattern_family: BEVERAGES}
+  # --- Dairy and eggs
+  - {id: RP010, name: "Toned milk 500 ml",              category: milk,          mrp: 28,  sale_price: 28,  margin_pct: 8,  shelf_life_days: 2,   perishable: true,  weight_kg: 0.52, pattern_family: DAIRY}
+  - {id: RP011, name: "Full cream milk 500 ml",         category: milk,          mrp: 34,  sale_price: 34,  margin_pct: 8,  shelf_life_days: 2,   perishable: true,  weight_kg: 0.52, pattern_family: DAIRY}
+  - {id: RP012, name: "Curd 400 g cup",                 category: curd,          mrp: 50,  sale_price: 48,  margin_pct: 12, shelf_life_days: 5,   perishable: true,  weight_kg: 0.42, pattern_family: DAIRY}
+  - {id: RP013, name: "Paneer 200 g",                   category: paneer,        mrp: 95,  sale_price: 90,  margin_pct: 14, shelf_life_days: 5,   perishable: true,  weight_kg: 0.21, pattern_family: DAIRY}
+  - {id: RP014, name: "Butter 100 g",                   category: butter,        mrp: 60,  sale_price: 58,  margin_pct: 10, shelf_life_days: 120, perishable: true,  weight_kg: 0.11, pattern_family: DAIRY}
+  - {id: RP015, name: "Eggs pack of 6",                 category: eggs,          mrp: 48,  sale_price: 45,  margin_pct: 15, shelf_life_days: 14,  perishable: true,  weight_kg: 0.36, pattern_family: EGGS}
+  - {id: RP016, name: "Eggs pack of 12",                category: eggs,          mrp: 90,  sale_price: 85,  margin_pct: 15, shelf_life_days: 14,  perishable: true,  weight_kg: 0.72, pattern_family: EGGS}
+  # --- Bread and bakery
+  - {id: RP017, name: "White bread 400 g",              category: bread,         mrp: 40,  sale_price: 40,  margin_pct: 15, shelf_life_days: 4,   perishable: true,  weight_kg: 0.40, pattern_family: BREAD/BAKERY}
+  - {id: RP018, name: "Brown bread 400 g",              category: bread,         mrp: 50,  sale_price: 48,  margin_pct: 15, shelf_life_days: 4,   perishable: true,  weight_kg: 0.40, pattern_family: BREAD/BAKERY}
+  - {id: RP019, name: "Pav buns pack of 6",             category: bread,         mrp: 35,  sale_price: 35,  margin_pct: 15, shelf_life_days: 3,   perishable: true,  weight_kg: 0.25, pattern_family: BREAD/BAKERY}
+  - {id: RP020, name: "Rusk 300 g",                     category: bakery,        mrp: 60,  sale_price: 55,  margin_pct: 18, shelf_life_days: 120, perishable: false, weight_kg: 0.30, pattern_family: BREAD/BAKERY}
+  # --- Fruit and vegetables
+  - {id: RP021, name: "Banana 6 pcs",                   category: fruits,        mrp: 50,  sale_price: 45,  margin_pct: 25, shelf_life_days: 4,   perishable: true,  weight_kg: 0.90, pattern_family: PRODUCE}
+  - {id: RP022, name: "Apple 4 pcs",                    category: fruits,        mrp: 160, sale_price: 145, margin_pct: 25, shelf_life_days: 10,  perishable: true,  weight_kg: 0.70, pattern_family: PRODUCE}
+  - {id: RP023, name: "Onion 1 kg",                     category: vegetables,    mrp: 45,  sale_price: 40,  margin_pct: 22, shelf_life_days: 20,  perishable: true,  weight_kg: 1.00, pattern_family: PRODUCE}
+  - {id: RP024, name: "Potato 1 kg",                    category: vegetables,    mrp: 35,  sale_price: 32,  margin_pct: 22, shelf_life_days: 20,  perishable: true,  weight_kg: 1.00, pattern_family: PRODUCE}
+  - {id: RP025, name: "Tomato 500 g",                   category: vegetables,    mrp: 30,  sale_price: 27,  margin_pct: 25, shelf_life_days: 5,   perishable: true,  weight_kg: 0.50, pattern_family: PRODUCE}
+  - {id: RP026, name: "Coriander bunch 100 g",          category: vegetables,    mrp: 15,  sale_price: 12,  margin_pct: 30, shelf_life_days: 3,   perishable: true,  weight_kg: 0.10, pattern_family: PRODUCE}
+  # --- Snacks, sweets and treats
+  - {id: RP027, name: "Potato chips 52 g",              category: snacks,        mrp: 20,  sale_price: 20,  margin_pct: 20, shelf_life_days: 120, perishable: false, weight_kg: 0.06, pattern_family: GROCERY I}
+  - {id: RP028, name: "Namkeen mix 200 g",              category: snacks,        mrp: 55,  sale_price: 50,  margin_pct: 20, shelf_life_days: 150, perishable: false, weight_kg: 0.21, pattern_family: GROCERY I}
+  - {id: RP029, name: "Cream biscuits 120 g",           category: biscuits,      mrp: 30,  sale_price: 30,  margin_pct: 18, shelf_life_days: 180, perishable: false, weight_kg: 0.13, pattern_family: GROCERY I}
+  - {id: RP030, name: "Glucose biscuits 250 g",         category: biscuits,      mrp: 30,  sale_price: 28,  margin_pct: 15, shelf_life_days: 180, perishable: false, weight_kg: 0.26, pattern_family: GROCERY I}
+  - {id: RP031, name: "Instant noodles pack of 4",      category: instant_food,  mrp: 56,  sale_price: 54,  margin_pct: 15, shelf_life_days: 270, perishable: false, weight_kg: 0.28, pattern_family: GROCERY I}
+  - {id: RP032, name: "Cup noodles 70 g",               category: instant_food,  mrp: 50,  sale_price: 48,  margin_pct: 18, shelf_life_days: 270, perishable: false, weight_kg: 0.08, pattern_family: GROCERY I}
+  - {id: RP033, name: "Milk chocolate bar 50 g",        category: chocolates,    mrp: 50,  sale_price: 48,  margin_pct: 18, shelf_life_days: 270, perishable: false, weight_kg: 0.05, pattern_family: GROCERY I}
+  - {id: RP034, name: "Chocolate gift box 250 g",       category: chocolates,    mrp: 350, sale_price: 320, margin_pct: 22, shelf_life_days: 270, perishable: false, weight_kg: 0.30, pattern_family: GROCERY I}
+  - {id: RP035, name: "Kaju katli 250 g",               category: sweets,        mrp: 300, sale_price: 280, margin_pct: 25, shelf_life_days: 10,  perishable: true,  weight_kg: 0.25, pattern_family: GROCERY I}
+  - {id: RP036, name: "Rasgulla tin 1 kg",              category: sweets,        mrp: 220, sale_price: 200, margin_pct: 22, shelf_life_days: 180, perishable: false, weight_kg: 1.10, pattern_family: GROCERY I}
+  - {id: RP037, name: "Mixed dry fruits 200 g",         category: dry_fruits,    mrp: 260, sale_price: 240, margin_pct: 22, shelf_life_days: 240, perishable: false, weight_kg: 0.21, pattern_family: GROCERY I}
+  - {id: RP038, name: "Vanilla ice cream 500 ml tub",   category: ice_cream,     mrp: 150, sale_price: 140, margin_pct: 22, shelf_life_days: 180, perishable: false, weight_kg: 0.32, pattern_family: FROZEN FOODS}
+  - {id: RP039, name: "Ice cream cone 110 ml",          category: ice_cream,     mrp: 40,  sale_price: 40,  margin_pct: 22, shelf_life_days: 180, perishable: false, weight_kg: 0.08, pattern_family: FROZEN FOODS}
+  - {id: RP040, name: "Frozen peas 500 g",              category: frozen,        mrp: 110, sale_price: 100, margin_pct: 20, shelf_life_days: 270, perishable: false, weight_kg: 0.50, pattern_family: FROZEN FOODS}
+  # --- Staples
+  - {id: RP041, name: "Wheat atta 5 kg",                category: staples,       mrp: 290, sale_price: 265, margin_pct: 10, shelf_life_days: 90,  perishable: false, weight_kg: 5.00, pattern_family: GROCERY I}
+  - {id: RP042, name: "Basmati rice 1 kg",              category: staples,       mrp: 160, sale_price: 145, margin_pct: 12, shelf_life_days: 365, perishable: false, weight_kg: 1.00, pattern_family: GROCERY I}
+  - {id: RP043, name: "Toor dal 1 kg",                  category: staples,       mrp: 180, sale_price: 165, margin_pct: 10, shelf_life_days: 270, perishable: false, weight_kg: 1.00, pattern_family: GROCERY I}
+  - {id: RP044, name: "Mustard oil 1 L",                category: staples,       mrp: 185, sale_price: 170, margin_pct: 8,  shelf_life_days: 270, perishable: false, weight_kg: 0.95, pattern_family: GROCERY I}
+  - {id: RP045, name: "Sugar 1 kg",                     category: staples,       mrp: 55,  sale_price: 50,  margin_pct: 8,  shelf_life_days: 365, perishable: false, weight_kg: 1.00, pattern_family: GROCERY I}
+  # --- Household and personal care
+  - {id: RP046, name: "Detergent powder 1 kg",          category: cleaning,      mrp: 140, sale_price: 130, margin_pct: 18, shelf_life_days: 730, perishable: false, weight_kg: 1.00, pattern_family: CLEANING}
+  - {id: RP047, name: "Dishwash liquid 500 ml",         category: cleaning,      mrp: 115, sale_price: 105, margin_pct: 18, shelf_life_days: 730, perishable: false, weight_kg: 0.55, pattern_family: CLEANING}
+  - {id: RP048, name: "Bath soap pack of 3",            category: personal_care, mrp: 120, sale_price: 110, margin_pct: 20, shelf_life_days: 730, perishable: false, weight_kg: 0.38, pattern_family: PERSONAL CARE}
+  - {id: RP049, name: "Shampoo 180 ml",                 category: personal_care, mrp: 199, sale_price: 180, margin_pct: 22, shelf_life_days: 730, perishable: false, weight_kg: 0.20, pattern_family: PERSONAL CARE}
+  - {id: RP050, name: "Toothpaste 150 g",               category: personal_care, mrp: 110, sale_price: 100, margin_pct: 20, shelf_life_days: 730, perishable: false, weight_kg: 0.17, pattern_family: PERSONAL CARE}

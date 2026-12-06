@@ -1,0 +1,31 @@
+# World 2: SIMULATED dark-store network in Ranchi.
+# Everything generated from this file is SYNTHETIC and labelled as such.
+# Store locations are approximate points in real Ranchi neighbourhoods, used
+# only to compute distances. They are not real store addresses.
+
+city: Ranchi
+state: Jharkhand
+output_dir: data/synthetic/ranchi
+random_seed: 42            # same seed -> same data every run (reproducible)
+
+delivery:
+  sla_minutes: 10          # the promise: order at the door within 10 minutes
+  service_radius_km: 2.5   # how far a rider can reach in that time [ASSUMPTION]
+
+stores:
+  # type: college | residential | office | mixed
+  - {code: RNC_01, name: Morabadi,    type: college,     lat: 23.3870, lon: 85.3270, nearby_college: true,  nearby_offices: false, residential_population: 28000, storage_capacity_units: 9000}
+  - {code: RNC_02, name: Bariatu,     type: college,     lat: 23.3800, lon: 85.3430, nearby_college: true,  nearby_offices: false, residential_population: 32000, storage_capacity_units: 9000}
+  - {code: RNC_03, name: Harmu,       type: residential, lat: 23.3620, lon: 85.2900, nearby_college: false, nearby_offices: false, residential_population: 55000, storage_capacity_units: 11000}
+  - {code: RNC_04, name: Lalpur,      type: mixed,       lat: 23.3700, lon: 85.3300, nearby_college: true,  nearby_offices: true,  residential_population: 40000, storage_capacity_units: 10000}
+  - {code: RNC_05, name: Doranda,     type: residential, lat: 23.3320, lon: 85.3200, nearby_college: false, nearby_offices: true,  residential_population: 50000, storage_capacity_units: 11000}
+  - {code: RNC_06, name: Main Road,   type: office,      lat: 23.3600, lon: 85.3250, nearby_college: false, nearby_offices: true,  residential_population: 18000, storage_capacity_units: 8000}
+
+transfers:                 # moving stock between stores [ASSUMPTION]
+  road_factor: 1.35        # roads are longer than a straight line
+  avg_speed_kmph: 20       # city traffic, small van
+  loading_minutes: 30      # load + unload
+  fixed_trip_cost_inr: 150 # driver + van per trip
+  cost_per_km_inr: 12
+  cost_per_unit_inr: 0.5   # handling
+  max_units_per_trip: 600
