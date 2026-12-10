@@ -9,3 +9,6 @@ kaggle>=1.7         # official Kaggle command-line tool, for the download
 pytest>=8.0         # tests
 six                 # some kaggle versions need it but do not install it themselves
 tabulate            # writes tables in the Markdown reports
+sqlalchemy>=2.0     # talks to PostgreSQL from Python
+python-dotenv       # reads database settings from .env
+psycopg[binary]>=3.1  # PostgreSQL driver

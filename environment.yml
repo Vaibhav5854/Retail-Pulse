@@ -13,8 +13,11 @@ dependencies:
   - py7zr>=0.21        # Favorita CSVs are packed as .7z archives
   - pytest>=8.0        # tests
   - tabulate           # writes tables in the Markdown reports
+  - sqlalchemy>=2.0    # talks to PostgreSQL from Python
+  - python-dotenv      # reads database settings from .env
   - ipykernel          # lets VS Code notebooks use this environment
   - pip
   - pip:
       - kaggle>=1.7    # official Kaggle command-line tool (newest version is on pip)
       - six            # some kaggle versions need it but do not install it themselves
+      - psycopg[binary]>=3.1   # PostgreSQL driver (binary build works on Windows)
