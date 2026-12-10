@@ -13,6 +13,7 @@ dependencies:
   - py7zr>=0.21        # Favorita CSVs are packed as .7z archives
   - pytest>=8.0        # tests
   - tabulate           # writes tables in the Markdown reports
+  - matplotlib>=3.8    # charts
   - sqlalchemy>=2.0    # talks to PostgreSQL from Python
   - python-dotenv      # reads database settings from .env
   - ipykernel          # lets VS Code notebooks use this environment

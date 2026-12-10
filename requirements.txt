@@ -12,3 +12,4 @@ tabulate            # writes tables in the Markdown reports
 sqlalchemy>=2.0     # talks to PostgreSQL from Python
 python-dotenv       # reads database settings from .env
 psycopg[binary]>=3.1  # PostgreSQL driver
+matplotlib>=3.8
