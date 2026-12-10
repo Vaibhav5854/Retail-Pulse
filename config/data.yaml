@@ -37,3 +37,16 @@ favorita:
 
   # --- Memory: rows read from train.csv at a time (about 5 million is fine on 16 GB RAM)
   chunk_size: 5000000
+
+# --- Likely stockout days (pipeline.stockout_flags) [ASSUMPTION: a documented rule we chose]
+# A run of zero-sale days is flagged when, judging by how often this store-item
+# normally has a zero day, such a long run would happen by chance less than
+# max_chance of the time. Example: an item with zero days 10% of the time has a
+# 0.1 x 0.1 x 0.1 x 0.1 = 0.0001 chance of 4 zero days in a row -> flagged.
+# Calibration: on simulated sales with NO stockouts at all (Poisson, same size as
+# our data) these settings flagged 0.10% of days. That is the false-alarm rate.
+stockout_flags:
+  window_days: 91          # "normal" = the 91 open days before the run starts (13 weeks)
+  min_history_days: 28     # need at least 4 weeks of history to judge
+  min_run_days: 2          # a single zero day is never flagged
+  max_chance: 0.001        # flag if the run had < 0.1% chance of happening normally
