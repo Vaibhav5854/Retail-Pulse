@@ -1,15 +1,15 @@
 -- =====================================================================
--- RetailPulse: PostgreSQL schema PROPOSAL (Phase 1, design only)
+-- RetailPulse: PostgreSQL schema
 -- =====================================================================
 -- Version 2 (4 Dec 2026): real data = Corporacion Favorita (was M5);
 -- simulated Indian city adds hourly demand, 10-minute delivery radius
 -- and BigBasket reference prices.
 --
--- Status: proposal for review. Checked to load without errors into an empty
--- PostgreSQL 16 database (36 tables, 3 views). No data loaded yet.
--- Data loading and query testing happen in Phase 3.
+-- Status: approved. Creates 36 tables and 3 views. Create it with:
+--     python -m pipeline.create_schema
+-- (runs this whole file in one transaction; never run it twice by hand)
 --
--- Target: PostgreSQL 16.
+-- Needs PostgreSQL 15 or newer (UNIQUE NULLS NOT DISTINCT). Tested on 16.
 --
 -- Layout (PostgreSQL "schemas" are like folders inside one database):
 --   core       business facts: stores, products, sales, inventory, events
