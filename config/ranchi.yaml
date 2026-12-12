@@ -209,3 +209,20 @@ forecast:
   horizons: [1, 7]            # 1 day ahead (daily orders), 7 days ahead (planning transfers)
   test_year: 2025
   min_history_days: 28
+
+# ======================================================================
+# INVENTORY POLICY (Step 24, pipeline.inventory_policy). ASSUMPTIONS.
+# Periodic review: every morning each store checks every product and tops it up
+# to an "order-up-to" level that covers demand until the NEXT delivery can arrive
+# (lead time + 1 day review) plus safety stock for a busy day.
+# ======================================================================
+inventory:
+  decision_date: "2025-08-05"   # the morning before the Raksha Bandhan 2025 build-up starts
+  service_level: 0.95           # aim to cover demand on 95% of cycles (z = 1.645)
+  review_days: 1                # stock is checked and ordered daily
+  excess_ratio: 1.2             # stock above 1.2x the RetailPulse level = EXCESS (can give some away)
+  # The TRADITIONAL plan, for comparison (a typical rule of thumb):
+  #   average sales of the last 28 days x days until the next delivery x (1 + buffer),
+  #   and before a festival the planner adds the city-wide festival boost from the
+  #   festival calendar (e.g. sweets x2.5 for Raksha Bandhan) EQUALLY to every store.
+  traditional_buffer: 0.2
