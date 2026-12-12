@@ -4,83 +4,124 @@
 
 RetailPulse predicts how much of each product every dark store will sell, then turns those predictions into decisions: how much safety stock to hold, when to move stock between nearby stores, and what to buy from suppliers. A simulation of a full year then compares it with the traditional rule of thumb on the same demand.
 
-> **Status:** core build complete (10 days, 27 steps). A Flask app, Power BI dashboard and AI assistant are planned next. See the [roadmap](#roadmap).
+**▶ Live app: [retail-pulse-fx35bekz3tzq9idqdcuwcc.streamlit.app](https://retail-pulse-fx35bekz3tzq9idqdcuwcc.streamlit.app)** (forecasts, store decisions and the year simulation, on Streamlit)
+
+> **Status:** core build complete (10 days, 27 steps). A Streamlit web app is live (link above); a Power BI dashboard and AI assistant are planned next. See the [roadmap](#roadmap).
 
 ---
 
-## Results at a glance
+## 1. Problem statement
 
-| Question | Answer | World |
+Quick-commerce companies (Blinkit, Zepto, Swiggy Instamart, Flipkart Minutes) promise delivery in about 10 minutes, so every order must come from a small **dark store** a few kilometres away. Each dark store serves a different neighbourhood, and they stock the wrong things in the wrong places:
+
+| | Dark store near a college | Dark store in a family area |
 |---|---|---|
-| How much better are the ML forecasts than the best simple rule? | Error (WAPE) **36.8% vs 47.1%** one day ahead, **38.7% vs 47.1%** one week ahead, **40.0% vs 49.2%** two weeks ahead: about **18 to 22% less error** | **REAL** (Favorita, 10 stores, 600 products, 4-fold rolling backtest) |
-| Are the forecast ranges honest? | The p10 to p90 range contained the actual value **78.4%** of the time (target 80%), with 10.8% below and 10.8% above | **REAL** |
-| Does the model learn that college stores sell far more sweets at festivals? | Yes, without being told: week-ahead error **42.6% vs 48.3%** for the simple rule, and 42.8% vs 48.4% on festival days | SYNTHETIC (Ranchi) |
-| Is the optimiser better than a nearest-store transfer rule? | **4 van trips (Rs 800) vs 15 (Rs 3,213)**. The greedy rule cost more than the shortage it fixed; the optimiser was the only plan that saved money | SYNTHETIC |
-| What do case sizes and minimum orders cost? | Optimised buying lost **Rs 16,047 vs Rs 24,768** for "round up and order everything" (**35% less**), with 1,000 fewer leftover units | SYNTHETIC |
-| Over a whole year, traditional vs RetailPulse? | Lost sales **Rs 27.4 lakh to Rs 9.6 lakh (-65%)**, stockout incidents -43%, waste -22%, total money lost **-19%** | SYNTHETIC (2025 simulation) |
+| Kaju Katli before Raksha Bandhan | Sells out; students order elsewhere | Boxes sit unsold (families buy from the local halwai) |
+| Energy drinks in exam week | Runs out | Normal sales |
+| Milk (expires in 2 days) | Too much is thrown away, or it runs out | Same problem |
 
-**Rule:** accuracy claims come only from the real data (World 1). Everything from the simulated Ranchi city (World 2) is labelled SYNTHETIC: it shows the method working on our own assumptions, not results from a real company.
+The city as a whole often has enough stock, but it is **in the wrong store at the wrong time**. The usual way of planning makes this worse:
 
----
+> **Traditional rule of thumb:** average sales of the last 28 days x days until the next delivery x 1.2, plus the same festival boost for every store in the city.
 
-## Contents
+It cannot see an exam week or a festival coming at one particular store. It learns from *sales*, so after a stockout it sees low sales and orders even less. And it ignores case sizes, minimum orders, delivery costs and shelf life.
 
-- [The business problem](#the-business-problem)
-- [Approach](#approach)
-- [Data: what is real and what is simulated](#data-what-is-real-and-what-is-simulated)
-- [What was built](#what-was-built)
-- [Findings](#findings)
-- [Getting started](#getting-started)
-- [Running the pipeline](#running-the-pipeline)
-- [Tests](#tests)
-- [Repository structure](#repository-structure)
-- [Design decisions](#design-decisions)
-- [Limitations](#limitations)
-- [Roadmap](#roadmap)
-- [Licence and data terms](#licence-and-data-terms)
+**The questions RetailPulse answers, every morning, for every store and product:**
+1. How much will customers want in the next 1, 7 and 14 days, and how uncertain is that?
+2. How much stock should this store hold? Is it short (INCREASE), fine (OK) or holding too much (EXCESS)?
+3. Is it cheaper to move spare stock from a nearby store, or to buy more?
+4. What exactly should we order from each supplier, in whole cases and above minimum orders?
+5. Over a whole year, how much does all this save compared with the rule of thumb?
 
----
+## 2. How we solve it
 
-## The business problem
+**Prediction is kept separate from decisions**, so a bad result can be traced to a bad forecast or a bad decision rule.
 
-Quick-commerce companies run many small "dark stores" across a city, and each one serves a different neighbourhood:
-
-| | Store A (near a college) | Store B (family area) |
+| Part | What we do | Method |
 |---|---|---|
-| Energy drinks in stock | 35 | 60 |
-| Likely demand next week | 65 | 22 |
-| Result | Runs out; students order elsewhere | Cans sit on the shelf, tying up cash |
+| **Forecast** | Predict demand per store, product and day, 1, 7 and 14 days ahead, with a p10 to p90 range | LightGBM / XGBoost / Random Forest with Tweedie loss, leakage-safe features (recent sales, same weekday, promotions, festivals, exam weeks), quantile models for the range |
+| **Clean the history first** | Find days when a product was probably out of stock, so the model doesn't learn "no stock" as "no demand" | Statistical test on runs of zero sales |
+| **Stock levels** | Safety stock and an order-up-to level per store and product, then an INCREASE / OK / EXCESS label | Safety stock = z x sqrt(forecast variance + demand² x lead-time variance); newsvendor service levels for short-life products |
+| **Transfers** | Move spare units from EXCESS stores to INCREASE stores, packing products into as few van trips as possible | Mixed-integer linear programme (MILP) in PuLP |
+| **Buying** | Order the remaining shortage from suppliers in whole cases, above minimum orders, without buying stock that will expire | Second MILP, with "never run out of milk, bread, eggs or curd" as a hard rule |
+| **Prove it** | Replay a whole year, day by day, for the traditional rule and for RetailPulse, with the same demand and the same supplier delays | Simulation with stock batches, expiry, lead times and late deliveries |
 
-The city as a whole had enough stock, but it was **in the wrong place**. With a 10-minute delivery promise, Store B's spare cans cannot rescue Store A's customers. So the right stock has to be at the right store *before* demand arrives.
+**Two kinds of data, never mixed up:**
+- 🟢 **REAL:** [Corporación Favorita](https://www.kaggle.com/c/favorita-grocery-sales-forecasting) grocery sales (10 stores, 600 products, 4.7 million rows, 2015 to 2017). Used to **measure forecast accuracy** honestly.
+- 🟠 **SIMULATED:** 6 dark stores in **Ranchi** (college, residential, mixed, office), 50 products, 2023 to 2025, with Indian festivals and exam weeks. No public dataset has dark-store stock, transfers and suppliers, so this world is used to **test the decisions**. All its results are labelled as simulated.
 
-RetailPulse aims to answer:
-
-- How many units of each product will each store sell (next 1, 7, 14 and 30 days)?
-- Which stores need more stock, and which have too much?
-- When should a store reorder, and how much?
-- Is moving stock between stores cheaper than buying more?
-- How much revenue is at risk from stockouts?
-
-### The festival version of the problem
-
-Before Raksha Bandhan, dark stores near colleges run out of sweets like Kaju Katli while stores in family areas sit on extra boxes (families often buy from the local halwai). A city-wide festival boost applied equally to every store misses this. The Ranchi simulation builds this pattern in, generically for every sweet, and checks whether the forecaster learns it and whether the decisions fix it.
-
-## Approach
-
-The project separates **prediction** from **decisions**:
+## 3. Workflow
 
 ```
-  Real and simulated sales ──▶ 1. FORECASTING ──▶ 2. OPTIMISATION ──▶ 3. SIMULATION
-                               "How many will      "What should we     "Did it actually
-                                customers want?"    do about it?"       save money?"
-                               baselines, Random   safety stock,       traditional vs
-                               Forest, XGBoost,    reorder point,      RetailPulse on the
-                               LightGBM            transfer + purchase same demand
-                                                   plan (linear
-                                                   programming)
+ ┌───────────────────────────┐      ┌───────────────────────────────────────┐
+ │ REAL: Favorita sales       │      │ SIMULATED: Ranchi city                 │
+ │ download → subset → clean  │      │ stores, products, festivals, exams,    │
+ │ → quality checks           │      │ daily + hourly demand, suppliers       │
+ └─────────────┬─────────────┘      └───────────────────┬───────────────────┘
+               └──────────────► PostgreSQL ◄─────────────┘
+                     (5 schemas, 36 tables: core / ml / ops / app / reporting)
+                                      │
+            ┌─────────────────────────┼──────────────────────────┐
+            ▼                         ▼                          ▼
+   Explore the data          Flag hidden stockouts       Build features
+   (weekday, promos,         (zero-run test)             (past only, 1/7/14
+    demand types)                                         days ahead)
+            └─────────────────────────┼──────────────────────────┘
+                                      ▼
+        FORECAST: baselines → Random Forest / XGBoost / LightGBM → p10-p90 ranges
+                    (rolling backtest on REAL data; then Ranchi 2025, month by month)
+                                      ▼
+        DECIDE (each morning):  safety stock → INCREASE / OK / EXCESS
+                                → transfers between stores (MILP)
+                                → supplier orders in cases (MILP)
+                                      ▼
+        PROVE: year-long simulation, traditional rule vs RetailPulse
+                                      ▼
+        SHOW: reports, charts, PostgreSQL tables, live Streamlit app
 ```
 
-Keeping them apart shows whether a bad outcome came from a bad forecast or a bad decision rule.
+The 29 steps, one script each, are listed in [What was built](#what-was-built).
+
+## 4. Results: what changed with our approach
+
+### Forecast accuracy on REAL data (Favorita, rolling backtest)
+
+| Forecast | Best simple rule (before) | RetailPulse ML (after) | Change |
+|---|---|---|---|
+| 1 day ahead, error (WAPE) | 47.1% | **36.8%** (LightGBM) | **-22% error** |
+| 7 days ahead | 47.1% | **38.7%** (XGBoost) | **-18% error** |
+| 14 days ahead | 49.2% | **40.0%** (LightGBM) | **-19% error** |
+| Range reliability | none | actual inside p10 to p90 **78.4%** of the time (target 80%) | |
+
+### Decisions on SIMULATED data (Ranchi)
+
+| Decision | Before | After | Change |
+|---|---|---|---|
+| Forecast error at 6 dark stores, week ahead | 48.3% (simple rule) | **42.6%** | -12% error |
+| Store labels before Raksha Bandhan 2025 | one city-wide festival boost for all stores | college & office stores flagged **INCREASE**, residential & mixed **EXCESS** for sweets | the mismatch is found |
+| Moving stock between stores (one day) | nearest-store rule: 15 van trips, Rs 3,213, *worse* than doing nothing | optimiser: **4 trips, Rs 800**, the only plan that saved money | **-73% trips** |
+| Ordering from suppliers (one day) | round up to cases and order everything: Rs 24,768 lost | optimised: **Rs 16,047** lost, 1,000 fewer leftover units | **-35%** |
+
+### A full year of operations, SIMULATED (2025, 6 stores x 50 products)
+
+| KPI | Traditional rule (before) | RetailPulse (after) | Change |
+|---|---|---|---|
+| Lost sales | Rs 27.4 lakh | **Rs 9.6 lakh** | **-65%** |
+| Stockout incidents | 4,671 | **2,641** | **-43%** |
+| Units wasted (expired) | 64,747 | **50,614** | **-22%** |
+| Demand served | 96.7% | **97.7%** | +1 point |
+| Holding cost | Rs 75,679 | Rs 1,08,850 | +44% (the price of fewer stockouts) |
+| **Total money lost** (lost profit + waste + holding + delivery + transfers) | Rs 40.3 lakh | **Rs 32.6 lakh** | **-19%** |
+| Lost units at the two college stores | 6,101 and 5,650 | **2,635 and 2,243** | **-57% and -60%** |
+
+**What we learned along the way:**
+- The biggest losses under the old rule came in **college exam weeks**, which a 28-day average cannot see coming.
+- **The first version wasted far more milk.** Better forecasts with a flat 95% target almost doubled waste, because milk expires in 2 days and earns about Rs 2.5 a packet but loses Rs 28 when it expires. Setting service levels for short-life products with the **newsvendor rule** fixed it. How much milk to keep in stock is a business choice, so the full trade-off is in [Findings](#a-year-of-operations-step-27).
+- Over a full year, daily reordering lets the old rule catch up on festival sweets after the first rush. The festival mismatch is clearest on the decision day itself.
+
+> Accuracy claims come only from the REAL data. Rupee results come from the SIMULATED city and depend on its stated assumptions (`config/ranchi.yaml`). They show the method working, not results from a real company.
+
+
 
 ## Data: what is real and what is simulated
 
@@ -106,20 +147,6 @@ Keeping them apart shows whether a bad outcome came from a bad forecast or a bad
 
 All of these choices live in [`config/data.yaml`](config/data.yaml).
 
-## What was built
-
-| Day | Steps | Modules | What they do |
-|---|---|---|---|
-| 1 | 1 to 4 | `environment.yml`, `config/data.yaml`, `pipeline/config.py`, `favorita_download.py`, `favorita_subset.py` | Environment, settings, Kaggle download, chunked subset of the 5 GB file to Parquet |
-| 2 | 5 to 7 | `check_family_coverage.py`, `favorita_clean.py`, `quality_report.py` | Coverage check (found the PRODUCE gap), returns and zero-filling, 7 quality checks |
-| 3 | 8, 9 | `ranchi_setup.py`, `ranchi_demand.py` | 6 Ranchi dark stores (college, residential, mixed, office), 50 products, distances; daily demand with Indian festivals, exam weeks, seasons, promotions |
-| 4 | 10 to 12 | `ranchi_hourly.py`, `ranchi_supply.py`, `data_dictionary.py` | Hourly demand shapes, suppliers with case sizes, MOQs and lead times, starting stock; a self-checking data dictionary |
-| 5 | 13 to 15 | `db.py`, `create_schema.py`, `load_db.py`, `database/schema.sql` | PostgreSQL: 5 schemas, 36 tables, 3 views, created in one transaction; bulk loading with COPY and checks |
-| 6 | 16, 17 | `eda.py`, `stockout_flags.py` | Exploratory analysis in SQL; hidden-stockout detection from runs of zero sales |
-| 7 | 18 to 20 | `ranchi_demand.py` (festival x store type), `features.py`, `backtest.py` | Leakage-safe features for 1, 7 and 14 days ahead; 4 baselines in a rolling backtest |
-| 8 | 21, 22 | `train_models.py`, `forecast_ranges.py` | LightGBM, XGBoost and Random Forest (Tweedie loss); p10 and p90 quantile models |
-| 9 | 23 to 25 | `ranchi_forecast.py`, `inventory_policy.py`, `transfers.py` | Ranchi forecasts month by month for 2025; safety stock and INCREASE / OK / EXCESS labels; transfer optimisation (MILP) |
-| 10 | 26, 27 | `procurement.py`, `simulate.py` | Purchase optimisation (MILP) with cases, MOQs and delivery fees; a year-long simulation, traditional vs RetailPulse |
 
 ## Findings
 
@@ -330,6 +357,7 @@ Retail-Pulse/
 │   ├── ranchi.yaml                World 2 assumptions: stores, suppliers, festivals, costs
 │   ├── ranchi_products.yaml       the 50 simulated products
 │   └── data_dictionary.yaml       every column, labelled REAL / DERIVED / SYNTHETIC
+├── app/                           Streamlit web app + the small shareable data it reads
 ├── pipeline/                      one module per step (see "What was built")
 ├── tests/                         pytest tests on fake data
 ├── database/schema.sql            PostgreSQL schema
@@ -369,21 +397,6 @@ The full design is in [docs/PHASE1_DESIGN.md](docs/PHASE1_DESIGN.md).
 - **One supplier per product** and no supplier capacity limits in the simulation.
 - **Daily, not hourly, decisions.** Hourly demand exists (Step 10) but the simulation steps one day at a time.
 
-## Roadmap
-
-| Day | Work | Status |
-|---|---|---|
-| 1 | Project setup, Favorita download, chunked subset | ✅ Done |
-| 2 | Coverage check, PRODUCE fix, cleaning, data quality report | ✅ Done |
-| 3 | Ranchi stores and products; daily demand with festivals and exam weeks | ✅ Done |
-| 4 | Hourly demand, suppliers and starting stock; data dictionary | ✅ Done |
-| 5 | PostgreSQL setup, schema and data loading | ✅ Done |
-| 6 | Exploratory analysis; stockout flags | ✅ Done |
-| 7 | Festival x store-type demand; features; baselines and rolling backtest | ✅ Done |
-| 8 | Random Forest, XGBoost, LightGBM; forecast ranges | ✅ Done |
-| 9 | Ranchi forecasts; safety stock and labels; transfer optimisation | ✅ Done |
-| 10 | Purchase optimisation; year-long simulation, traditional vs RetailPulse | ✅ Done |
-| Next | Flask web app (approve transfers and orders), Power BI dashboard, AI assistant, Docker deployment | Planned |
 
 ## Licence and data terms
 
