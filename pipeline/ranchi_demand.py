@@ -16,6 +16,8 @@ simple, explainable factors:
              x weekday(Favorita family, weekday) REAL weekly pattern borrowed from Favorita
              x season(category, month)           ice cream in May, tea in January
              x event(festival / exam, category)  Diwali sweets, exam-week coffee
+                                                 (festival effect adjusted by store type:
+                                                 sweets spike more at college stores)
              x promotion                         app-wide offers
              x growth(year)                      the business is growing
 
@@ -106,6 +108,11 @@ def build_promotions(products: pd.DataFrame, dates: pd.DatetimeIndex, pcfg: dict
     return promo
 
 
+def festival_store_factor(store_type: pd.Series, category: pd.Series, table: dict[str, Any]) -> np.ndarray:
+    """Extra festival multiplier per row: table[store_type][category], 1.0 when not listed."""
+    return np.array([table.get(t, {}).get(c, 1.0) for t, c in zip(store_type, category)], dtype="float64")
+
+
 # ---------------------------------------------------------------- main generator
 def simulate_demand(stores: pd.DataFrame, products: pd.DataFrame, profiles: pd.DataFrame,
                     events: pd.DataFrame, dcfg: dict[str, Any], seed: int) -> pd.DataFrame:
@@ -148,6 +155,10 @@ def simulate_demand(stores: pd.DataFrame, products: pd.DataFrame, profiles: pd.D
         if not mask.any():
             continue
         f = grid.loc[mask, "category"].map(effect).astype("float64")
+        if ev.event_type == "festival":
+            f = f * festival_store_factor(grid.loc[mask, "store_type"], grid.loc[mask, "category"],
+                                          dcfg.get("festival_store_type_factor", {}))
+            f = f.clip(lower=1.0)          # a festival never LOWERS demand
         stronger = f > grid.loc[mask, "event_factor"]
         idx = f[stronger].index
         grid.loc[idx, "event_factor"] = f[stronger]
@@ -173,6 +184,22 @@ def simulate_demand(stores: pd.DataFrame, products: pd.DataFrame, profiles: pd.D
     out["expected_demand"] = out["expected_demand"].round(3).astype("float32")
     out["data_source"] = "synthetic"
     return out.sort_values(["store_code", "product_code", "date"]).reset_index(drop=True)
+
+
+def kaju_katli_check(demand: pd.DataFrame, stores: pd.DataFrame, product: str = "RP035") -> dict[str, Any]:
+    """Average daily demand for one sweet, normal days vs Raksha Bandhan days, per store.
+    Shows the festival shift: which store needs the extra stock."""
+    d = demand[demand["product_code"] == product].merge(stores[["store_code", "store_type"]], on="store_code")
+    if d.empty:
+        return {}
+    fest = d["event"] == "Raksha Bandhan"
+    normal = d["event"].isna()
+    out = {}
+    for code, g in d.groupby("store_code"):
+        n, f = g.loc[normal[g.index], "true_demand"].mean(), g.loc[fest[g.index], "true_demand"].mean()
+        out[code] = {"store_type": g["store_type"].iloc[0], "normal_day": round(float(n), 1),
+                     "raksha_bandhan_day": round(float(f), 1) if fest[g.index].any() else None}
+    return out
 
 
 def run(root: Path | None = None, config_dir: Path | None = None) -> dict[str, Any]:
@@ -206,6 +233,7 @@ def run(root: Path | None = None, config_dir: Path | None = None) -> dict[str, A
             {k: round(float(v), 1) for k, v in by_type.loc["energy_drinks"].items()},
         "avg_daily_units_milk_by_store_type":
             {k: round(float(v), 1) for k, v in by_type.loc["milk"].items()},
+        "kaju_katli_normal_vs_raksha_bandhan": kaju_katli_check(demand, stores),
     }
     with (out / "demand_summary.json").open("w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2)

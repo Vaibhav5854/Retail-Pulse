@@ -111,6 +111,16 @@ demand:
     "Raksha Bandhan": {days_before: 3, effect: {sweets: 2.5, chocolates: 3.0},
                        dates: ["2023-08-30", "2024-08-19", "2025-08-09"]}
 
+  # Festival effect by store type [ASSUMPTION, from the project author's own observation].
+  # On festival days, sweets ordered on the app spike MORE at college-area stores
+  # (students away from home, no family sweet shop nearby) and LESS at residential
+  # stores (families buy from the local halwai). The festival multiplier above is
+  # multiplied by this factor for that store type (never below 1). Missing = 1.0.
+  # Example, Raksha Bandhan sweets 2.5: college 2.5 x 1.6 = 4.0, residential 2.5 x 0.6 = 1.5.
+  festival_store_type_factor:
+    college:     {sweets: 1.6, dry_fruits: 1.3, chocolates: 1.3}
+    residential: {sweets: 0.6, dry_fruits: 0.8, chocolates: 0.8}
+
   # Exam weeks: ONLY for stores with nearby_college = true. Periods are an
   # ASSUMPTION (typical university calendar), month-day ranges every year.
   exams:

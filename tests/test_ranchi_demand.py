@@ -79,3 +79,21 @@ def test_same_seed_same_data():
     a = simulate_demand(stores, products, flat, ev, small, seed=7)
     b = simulate_demand(stores, products, flat, ev, small, seed=7)
     pd.testing.assert_frame_equal(a, b)
+
+
+def test_festival_sweets_spike_more_at_college_than_residential(world):
+    # The author's observation: on festivals, app sweets orders jump most near colleges.
+    stores, _, _, demand = world
+    d = demand[demand["category"] == "sweets"].merge(stores[["store_code", "store_type"]], on="store_code")
+    fest = d["event"].isin(["Diwali", "Raksha Bandhan", "Holi", "Dussehra"])
+    ratio = (d[fest].groupby("store_type")["expected_demand"].mean()
+             / d[d["event"].isna()].groupby("store_type")["expected_demand"].mean())
+    assert ratio["college"] > 1.5 * ratio["residential"]
+    assert ratio["residential"] > 1.0          # festivals still raise demand everywhere
+
+
+def test_festival_store_factor_defaults_to_one():
+    from pipeline.ranchi_demand import festival_store_factor
+    f = festival_store_factor(pd.Series(["college", "office"]), pd.Series(["sweets", "sweets"]),
+                              {"college": {"sweets": 1.6}})
+    assert f.tolist() == [1.6, 1.0]
