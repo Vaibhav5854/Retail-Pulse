@@ -8,6 +8,9 @@ data/external/*
 *.csv
 *.7z
 *.zip
+# ...except the small, shareable results the web app reads (pipeline.export_app_data).
+# Only synthetic Ranchi data and summary numbers: never raw Favorita rows.
+!app/data/*.parquet
 
 # --- Models and outputs
 models/*

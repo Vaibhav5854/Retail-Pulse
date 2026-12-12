@@ -1,0 +1,754 @@
+{
+  "folds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "wape": [
+    {
+      "horizon": 1,
+      "model": "lightgbm",
+      "wape": 0.36813231142951475
+    },
+    {
+      "horizon": 1,
+      "model": "moving_avg_28",
+      "wape": 0.4918835139726956
+    },
+    {
+      "horizon": 1,
+      "model": "naive",
+      "wape": 0.5483004484936764
+    },
+    {
+      "horizon": 1,
+      "model": "seasonal_naive",
+      "wape": 0.5355483035521701
+    },
+    {
+      "horizon": 1,
+      "model": "weekday_avg_4w",
+      "wape": 0.4713382199140029
+    },
+    {
+      "horizon": 7,
+      "model": "lightgbm",
+      "wape": 0.3883297376480122
+    },
+    {
+      "horizon": 7,
+      "model": "moving_avg_28",
+      "wape": 0.5137324759737119
+    },
+    {
+      "horizon": 7,
+      "model": "naive",
+      "wape": 0.5356996649346369
+    },
+    {
+      "horizon": 7,
+      "model": "random_forest",
+      "wape": 0.4010483083575008
+    },
+    {
+      "horizon": 7,
+      "model": "seasonal_naive",
+      "wape": 0.5356996649346369
+    },
+    {
+      "horizon": 7,
+      "model": "weekday_avg_4w",
+      "wape": 0.47148500970234264
+    },
+    {
+      "horizon": 7,
+      "model": "xgboost",
+      "wape": 0.38702047677330564
+    },
+    {
+      "horizon": 14,
+      "model": "lightgbm",
+      "wape": 0.40032129588565
+    },
+    {
+      "horizon": 14,
+      "model": "moving_avg_28",
+      "wape": 0.531860841710073
+    },
+    {
+      "horizon": 14,
+      "model": "naive",
+      "wape": 0.5650031604172293
+    },
+    {
+      "horizon": 14,
+      "model": "seasonal_naive",
+      "wape": 0.5650031604172293
+    },
+    {
+      "horizon": 14,
+      "model": "weekday_avg_4w",
+      "wape": 0.4918889875085496
+    }
+  ],
+  "wape_by_class": [
+    {
+      "slice": "erratic",
+      "horizon": 1,
+      "model": "lightgbm",
+      "wape": 0.46384958941266013
+    },
+    {
+      "slice": "erratic",
+      "horizon": 1,
+      "model": "moving_avg_28",
+      "wape": 0.6198629168792432
+    },
+    {
+      "slice": "erratic",
+      "horizon": 1,
+      "model": "naive",
+      "wape": 0.6490401192129047
+    },
+    {
+      "slice": "erratic",
+      "horizon": 1,
+      "model": "seasonal_naive",
+      "wape": 0.6839999670310021
+    },
+    {
+      "slice": "erratic",
+      "horizon": 1,
+      "model": "weekday_avg_4w",
+      "wape": 0.63376737345972
+    },
+    {
+      "slice": "erratic",
+      "horizon": 7,
+      "model": "lightgbm",
+      "wape": 0.49779389713419175
+    },
+    {
+      "slice": "erratic",
+      "horizon": 7,
+      "model": "moving_avg_28",
+      "wape": 0.6623375138589045
+    },
+    {
+      "slice": "erratic",
+      "horizon": 7,
+      "model": "naive",
+      "wape": 0.6849949667727631
+    },
+    {
+      "slice": "erratic",
+      "horizon": 7,
+      "model": "random_forest",
+      "wape": 0.518647638427239
+    },
+    {
+      "slice": "erratic",
+      "horizon": 7,
+      "model": "seasonal_naive",
+      "wape": 0.6849949667727631
+    },
+    {
+      "slice": "erratic",
+      "horizon": 7,
+      "model": "weekday_avg_4w",
+      "wape": 0.6345222147558829
+    },
+    {
+      "slice": "erratic",
+      "horizon": 7,
+      "model": "xgboost",
+      "wape": 0.4956984089541095
+    },
+    {
+      "slice": "erratic",
+      "horizon": 14,
+      "model": "lightgbm",
+      "wape": 0.5173042770591808
+    },
+    {
+      "slice": "erratic",
+      "horizon": 14,
+      "model": "moving_avg_28",
+      "wape": 0.6963392744665531
+    },
+    {
+      "slice": "erratic",
+      "horizon": 14,
+      "model": "naive",
+      "wape": 0.7412374324841344
+    },
+    {
+      "slice": "erratic",
+      "horizon": 14,
+      "model": "seasonal_naive",
+      "wape": 0.7412374324841344
+    },
+    {
+      "slice": "erratic",
+      "horizon": 14,
+      "model": "weekday_avg_4w",
+      "wape": 0.6720939130951364
+    },
+    {
+      "slice": "intermittent",
+      "horizon": 1,
+      "model": "lightgbm",
+      "wape": 0.7526700359398878
+    },
+    {
+      "slice": "intermittent",
+      "horizon": 1,
+      "model": "moving_avg_28",
+      "wape": 0.8217866322370018
+    },
+    {
+      "slice": "intermittent",
+      "horizon": 1,
+      "model": "naive",
+      "wape": 1.0092295914607254
+    },
+    {
+      "slice": "intermittent",
+      "horizon": 1,
+      "model": "seasonal_naive",
+      "wape": 0.9889060746943727
+    },
+    {
+      "slice": "intermittent",
+      "horizon": 1,
+      "model": "weekday_avg_4w",
+      "wape": 0.857327752524929
+    },
+    {
+      "slice": "intermittent",
+      "horizon": 7,
+      "model": "lightgbm",
+      "wape": 0.7649959799830297
+    },
+    {
+      "slice": "intermittent",
+      "horizon": 7,
+      "model": "moving_avg_28",
+      "wape": 0.8340949747369232
+    },
+    {
+      "slice": "intermittent",
+      "horizon": 7,
+      "model": "naive",
+      "wape": 0.9858717743375647
+    },
+    {
+      "slice": "intermittent",
+      "horizon": 7,
+      "model": "random_forest",
+      "wape": 0.7795541818791138
+    },
+    {
+      "slice": "intermittent",
+      "horizon": 7,
+      "model": "seasonal_naive",
+      "wape": 0.9858717743375647
+    },
+    {
+      "slice": "intermittent",
+      "horizon": 7,
+      "model": "weekday_avg_4w",
+      "wape": 0.8545285497016925
+    },
+    {
+      "slice": "intermittent",
+      "horizon": 7,
+      "model": "xgboost",
+      "wape": 0.759025371391503
+    },
+    {
+      "slice": "intermittent",
+      "horizon": 14,
+      "model": "lightgbm",
+      "wape": 0.770474459993401
+    },
+    {
+      "slice": "intermittent",
+      "horizon": 14,
+      "model": "moving_avg_28",
+      "wape": 0.8385187524893503
+    },
+    {
+      "slice": "intermittent",
+      "horizon": 14,
+      "model": "naive",
+      "wape": 0.9979511775351867
+    },
+    {
+      "slice": "intermittent",
+      "horizon": 14,
+      "model": "seasonal_naive",
+      "wape": 0.9979511775351867
+    },
+    {
+      "slice": "intermittent",
+      "horizon": 14,
+      "model": "weekday_avg_4w",
+      "wape": 0.861113205513813
+    },
+    {
+      "slice": "lumpy",
+      "horizon": 1,
+      "model": "lightgbm",
+      "wape": 0.6780444586338967
+    },
+    {
+      "slice": "lumpy",
+      "horizon": 1,
+      "model": "moving_avg_28",
+      "wape": 0.7913485871597046
+    },
+    {
+      "slice": "lumpy",
+      "horizon": 1,
+      "model": "naive",
+      "wape": 0.9011426190787221
+    },
+    {
+      "slice": "lumpy",
+      "horizon": 1,
+      "model": "seasonal_naive",
+      "wape": 0.9225832840502549
+    },
+    {
+      "slice": "lumpy",
+      "horizon": 1,
+      "model": "weekday_avg_4w",
+      "wape": 0.8078574627716382
+    },
+    {
+      "slice": "lumpy",
+      "horizon": 7,
+      "model": "lightgbm",
+      "wape": 0.7174954187047613
+    },
+    {
+      "slice": "lumpy",
+      "horizon": 7,
+      "model": "moving_avg_28",
+      "wape": 0.817926512577047
+    },
+    {
+      "slice": "lumpy",
+      "horizon": 7,
+      "model": "naive",
+      "wape": 0.9238108819681032
+    },
+    {
+      "slice": "lumpy",
+      "horizon": 7,
+      "model": "random_forest",
+      "wape": 0.7335376315193156
+    },
+    {
+      "slice": "lumpy",
+      "horizon": 7,
+      "model": "seasonal_naive",
+      "wape": 0.9238108819681032
+    },
+    {
+      "slice": "lumpy",
+      "horizon": 7,
+      "model": "weekday_avg_4w",
+      "wape": 0.8085852545019727
+    },
+    {
+      "slice": "lumpy",
+      "horizon": 7,
+      "model": "xgboost",
+      "wape": 0.7116375049877048
+    },
+    {
+      "slice": "lumpy",
+      "horizon": 14,
+      "model": "lightgbm",
+      "wape": 0.7406570184818627
+    },
+    {
+      "slice": "lumpy",
+      "horizon": 14,
+      "model": "moving_avg_28",
+      "wape": 0.8432625316207014
+    },
+    {
+      "slice": "lumpy",
+      "horizon": 14,
+      "model": "naive",
+      "wape": 0.9584801998299095
+    },
+    {
+      "slice": "lumpy",
+      "horizon": 14,
+      "model": "seasonal_naive",
+      "wape": 0.9584801998299095
+    },
+    {
+      "slice": "lumpy",
+      "horizon": 14,
+      "model": "weekday_avg_4w",
+      "wape": 0.8321128862828292
+    },
+    {
+      "slice": "new item",
+      "horizon": 1,
+      "model": "lightgbm",
+      "wape": 0.6684915032541899
+    },
+    {
+      "slice": "new item",
+      "horizon": 1,
+      "model": "moving_avg_28",
+      "wape": 0.6040313860264828
+    },
+    {
+      "slice": "new item",
+      "horizon": 1,
+      "model": "naive",
+      "wape": 0.8730154717362726
+    },
+    {
+      "slice": "new item",
+      "horizon": 1,
+      "model": "seasonal_naive",
+      "wape": 0.9548719958202716
+    },
+    {
+      "slice": "new item",
+      "horizon": 1,
+      "model": "weekday_avg_4w",
+      "wape": 0.7431452666262177
+    },
+    {
+      "slice": "new item",
+      "horizon": 7,
+      "model": "lightgbm",
+      "wape": 0.7695091985978797
+    },
+    {
+      "slice": "new item",
+      "horizon": 7,
+      "model": "moving_avg_28",
+      "wape": 0.7381094627726764
+    },
+    {
+      "slice": "new item",
+      "horizon": 7,
+      "model": "naive",
+      "wape": 1.0496632996632995
+    },
+    {
+      "slice": "new item",
+      "horizon": 7,
+      "model": "random_forest",
+      "wape": 0.7704958155016072
+    },
+    {
+      "slice": "new item",
+      "horizon": 7,
+      "model": "seasonal_naive",
+      "wape": 1.0496632996632995
+    },
+    {
+      "slice": "new item",
+      "horizon": 7,
+      "model": "weekday_avg_4w",
+      "wape": 0.8338786611636073
+    },
+    {
+      "slice": "new item",
+      "horizon": 7,
+      "model": "xgboost",
+      "wape": 0.7695083682821539
+    },
+    {
+      "slice": "new item",
+      "horizon": 14,
+      "model": "lightgbm",
+      "wape": 0.7679504435895219
+    },
+    {
+      "slice": "new item",
+      "horizon": 14,
+      "model": "moving_avg_28",
+      "wape": 0.7476202050067968
+    },
+    {
+      "slice": "new item",
+      "horizon": 14,
+      "model": "naive",
+      "wape": 1.2009449332029976
+    },
+    {
+      "slice": "new item",
+      "horizon": 14,
+      "model": "seasonal_naive",
+      "wape": 1.2009449332029976
+    },
+    {
+      "slice": "new item",
+      "horizon": 14,
+      "model": "weekday_avg_4w",
+      "wape": 0.8477109807754969
+    },
+    {
+      "slice": "smooth",
+      "horizon": 1,
+      "model": "lightgbm",
+      "wape": 0.3040617165074035
+    },
+    {
+      "slice": "smooth",
+      "horizon": 1,
+      "model": "moving_avg_28",
+      "wape": 0.4092908754773009
+    },
+    {
+      "slice": "smooth",
+      "horizon": 1,
+      "model": "naive",
+      "wape": 0.48008056407748706
+    },
+    {
+      "slice": "smooth",
+      "horizon": 1,
+      "model": "seasonal_naive",
+      "wape": 0.4385408770607753
+    },
+    {
+      "slice": "smooth",
+      "horizon": 1,
+      "model": "weekday_avg_4w",
+      "wape": 0.36746206017620237
+    },
+    {
+      "slice": "smooth",
+      "horizon": 7,
+      "model": "lightgbm",
+      "wape": 0.31638116557551377
+    },
+    {
+      "slice": "smooth",
+      "horizon": 7,
+      "model": "moving_avg_28",
+      "wape": 0.4196361140520131
+    },
+    {
+      "slice": "smooth",
+      "horizon": 7,
+      "model": "naive",
+      "wape": 0.43891703775646973
+    },
+    {
+      "slice": "smooth",
+      "horizon": 7,
+      "model": "random_forest",
+      "wape": 0.3243158344114936
+    },
+    {
+      "slice": "smooth",
+      "horizon": 7,
+      "model": "seasonal_naive",
+      "wape": 0.43891703775646973
+    },
+    {
+      "slice": "smooth",
+      "horizon": 7,
+      "model": "weekday_avg_4w",
+      "wape": 0.3680442723560236
+    },
+    {
+      "slice": "smooth",
+      "horizon": 7,
+      "model": "xgboost",
+      "wape": 0.31561169208156414
+    },
+    {
+      "slice": "smooth",
+      "horizon": 14,
+      "model": "lightgbm",
+      "wape": 0.3232303313910537
+    },
+    {
+      "slice": "smooth",
+      "horizon": 14,
+      "model": "moving_avg_28",
+      "wape": 0.42756507845621355
+    },
+    {
+      "slice": "smooth",
+      "horizon": 14,
+      "model": "naive",
+      "wape": 0.4516456649963642
+    },
+    {
+      "slice": "smooth",
+      "horizon": 14,
+      "model": "seasonal_naive",
+      "wape": 0.4516456649963642
+    },
+    {
+      "slice": "smooth",
+      "horizon": 14,
+      "model": "weekday_avg_4w",
+      "wape": 0.3774952339317642
+    },
+    {
+      "slice": "too few sales",
+      "horizon": 1,
+      "model": "lightgbm",
+      "wape": 0.8552052796963306
+    },
+    {
+      "slice": "too few sales",
+      "horizon": 1,
+      "model": "moving_avg_28",
+      "wape": 1.0907738073728979
+    },
+    {
+      "slice": "too few sales",
+      "horizon": 1,
+      "model": "naive",
+      "wape": 1.2083333333333335
+    },
+    {
+      "slice": "too few sales",
+      "horizon": 1,
+      "model": "seasonal_naive",
+      "wape": 1.1666666666666667
+    },
+    {
+      "slice": "too few sales",
+      "horizon": 1,
+      "model": "weekday_avg_4w",
+      "wape": 1.125
+    },
+    {
+      "slice": "too few sales",
+      "horizon": 7,
+      "model": "lightgbm",
+      "wape": 0.8640948361093399
+    },
+    {
+      "slice": "too few sales",
+      "horizon": 7,
+      "model": "moving_avg_28",
+      "wape": 1.0580357153279085
+    },
+    {
+      "slice": "too few sales",
+      "horizon": 7,
+      "model": "naive",
+      "wape": 1.1666666666666667
+    },
+    {
+      "slice": "too few sales",
+      "horizon": 7,
+      "model": "random_forest",
+      "wape": 1.3354832258851514
+    },
+    {
+      "slice": "too few sales",
+      "horizon": 7,
+      "model": "seasonal_naive",
+      "wape": 1.1666666666666667
+    },
+    {
+      "slice": "too few sales",
+      "horizon": 7,
+      "model": "weekday_avg_4w",
+      "wape": 1.125
+    },
+    {
+      "slice": "too few sales",
+      "horizon": 7,
+      "model": "xgboost",
+      "wape": 0.8401437128195539
+    },
+    {
+      "slice": "too few sales",
+      "horizon": 14,
+      "model": "lightgbm",
+      "wape": 0.9165582359120616
+    },
+    {
+      "slice": "too few sales",
+      "horizon": 14,
+      "model": "moving_avg_28",
+      "wape": 1.017857141637554
+    },
+    {
+      "slice": "too few sales",
+      "horizon": 14,
+      "model": "naive",
+      "wape": 1.3333333333333335
+    },
+    {
+      "slice": "too few sales",
+      "horizon": 14,
+      "model": "seasonal_naive",
+      "wape": 1.3333333333333335
+    },
+    {
+      "slice": "too few sales",
+      "horizon": 14,
+      "model": "weekday_avg_4w",
+      "wape": 1.0833333333333335
+    }
+  ],
+  "ranges": [
+    {
+      "slice": "all",
+      "coverage_80": 0.7842503650341499,
+      "below_p10": 0.10800381003614216,
+      "above_p90": 0.10774582492970791
+    },
+    {
+      "slice": "erratic",
+      "coverage_80": 0.7757682045824601,
+      "below_p10": 0.11359600657177511,
+      "above_p90": 0.11063578884576483
+    },
+    {
+      "slice": "intermittent",
+      "coverage_80": 0.7067931838468001,
+      "below_p10": 0.19808864092140335,
+      "above_p90": 0.09511817523179647
+    },
+    {
+      "slice": "lumpy",
+      "coverage_80": 0.7494767995824014,
+      "below_p10": 0.14506249415633335,
+      "above_p90": 0.10546070626126514
+    },
+    {
+      "slice": "new item",
+      "coverage_80": 0.7853846153846153,
+      "below_p10": 0.07714285714285714,
+      "above_p90": 0.13747252747252747
+    },
+    {
+      "slice": "smooth",
+      "coverage_80": 0.8000377596229444,
+      "below_p10": 0.09371243657727428,
+      "above_p90": 0.1062498037997813
+    },
+    {
+      "slice": "too few sales",
+      "coverage_80": 0.5007763975155279,
+      "below_p10": 0.4122670807453416,
+      "above_p90": 0.08695652173913043
+    }
+  ],
+  "data_source": "real (Favorita), summary numbers only"
+}

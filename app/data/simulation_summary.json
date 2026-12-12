@@ -1,0 +1,179 @@
+{
+  "start": "2025-01-01",
+  "end": "2025-12-27",
+  "transfers": true,
+  "essential_service": 0.65,
+  "kpis": {
+    "traditional": {
+      "service_level": 0.9667384552096531,
+      "stockout_incidents": 4671.0,
+      "lost_sales_units": 38487.0,
+      "lost_revenue": 2739252.0,
+      "wastage_units": 64747.0,
+      "wastage_cost": 1967617.54,
+      "holding_cost": 75679.306815,
+      "procurement_cost": 62506986.06,
+      "transfer_cost": 0.0,
+      "delivery_fees": 1477300.0,
+      "lost_profit": 505434.08999999997,
+      "total_cost": 4026030.9368149997
+    },
+    "retailpulse": {
+      "service_level": 0.9774669821675185,
+      "stockout_incidents": 2641.0,
+      "lost_sales_units": 26073.0,
+      "lost_revenue": 961907.0,
+      "wastage_units": 50614.0,
+      "wastage_cost": 1524024.25,
+      "holding_cost": 108850.34194500001,
+      "procurement_cost": 63732435.199999996,
+      "transfer_cost": 27320.190000000002,
+      "delivery_fees": 1429500.0,
+      "lost_profit": 168330.19,
+      "total_cost": 3258024.971945
+    }
+  },
+  "frontier": [
+    {
+      "plan": "traditional",
+      "essential_service": "-",
+      "service_level": 0.9667384552096531,
+      "lost_sales_units": 38487,
+      "lost_revenue": 2739252.0,
+      "wastage_units": 64747,
+      "total_cost": 4026030.9368149997
+    },
+    {
+      "plan": "retailpulse",
+      "essential_service": "50%",
+      "service_level": 0.9710984856996185,
+      "lost_sales_units": 33442,
+      "lost_revenue": 1225715.0,
+      "wastage_units": 33334,
+      "total_cost": 2778695.9914999995
+    },
+    {
+      "plan": "retailpulse",
+      "essential_service": "65%",
+      "service_level": 0.9774669821675185,
+      "lost_sales_units": 26073,
+      "lost_revenue": 961907.0,
+      "wastage_units": 50614,
+      "total_cost": 3258024.971945
+    },
+    {
+      "plan": "retailpulse",
+      "essential_service": "80%",
+      "service_level": 0.9819938086702814,
+      "lost_sales_units": 20835,
+      "lost_revenue": 771994.0,
+      "wastage_units": 73480,
+      "total_cost": 3900027.581870001
+    },
+    {
+      "plan": "retailpulse",
+      "essential_service": "95%",
+      "service_level": 0.9849563824105394,
+      "lost_sales_units": 17407,
+      "lost_revenue": 654260.0,
+      "wastage_units": 122618,
+      "total_cost": 5339866.169255001
+    }
+  ],
+  "sweets_festivals": [
+    {
+      "store_type": "college",
+      "demand": 849,
+      "lost_traditional": 29,
+      "lost_retailpulse": 27,
+      "served_traditional": 0.966,
+      "served_retailpulse": 0.968
+    },
+    {
+      "store_type": "mixed",
+      "demand": 362,
+      "lost_traditional": 2,
+      "lost_retailpulse": 13,
+      "served_traditional": 0.994,
+      "served_retailpulse": 0.964
+    },
+    {
+      "store_type": "office",
+      "demand": 223,
+      "lost_traditional": 0,
+      "lost_retailpulse": 0,
+      "served_traditional": 1.0,
+      "served_retailpulse": 1.0
+    },
+    {
+      "store_type": "residential",
+      "demand": 450,
+      "lost_traditional": 0,
+      "lost_retailpulse": 0,
+      "served_traditional": 1.0,
+      "served_retailpulse": 1.0
+    }
+  ],
+  "per_store": [
+    {
+      "store": "RNC_01",
+      "lost_units_retailpulse": 2635.0,
+      "lost_units_traditional": 6101.0,
+      "served_retailpulse": 0.984,
+      "served_traditional": 0.962,
+      "waste_units_retailpulse": 6787.0,
+      "waste_units_traditional": 8042.0,
+      "store_type": "college"
+    },
+    {
+      "store": "RNC_02",
+      "lost_units_retailpulse": 2243.0,
+      "lost_units_traditional": 5650.0,
+      "served_retailpulse": 0.987,
+      "served_traditional": 0.967,
+      "waste_units_retailpulse": 6545.0,
+      "waste_units_traditional": 7940.0,
+      "store_type": "college"
+    },
+    {
+      "store": "RNC_03",
+      "lost_units_retailpulse": 7114.0,
+      "lost_units_traditional": 9464.0,
+      "served_retailpulse": 0.973,
+      "served_traditional": 0.964,
+      "waste_units_retailpulse": 10773.0,
+      "waste_units_traditional": 15413.0,
+      "store_type": "residential"
+    },
+    {
+      "store": "RNC_04",
+      "lost_units_retailpulse": 4614.0,
+      "lost_units_traditional": 6220.0,
+      "served_retailpulse": 0.976,
+      "served_traditional": 0.967,
+      "waste_units_retailpulse": 9094.0,
+      "waste_units_traditional": 10902.0,
+      "store_type": "mixed"
+    },
+    {
+      "store": "RNC_05",
+      "lost_units_retailpulse": 7303.0,
+      "lost_units_traditional": 7542.0,
+      "served_retailpulse": 0.971,
+      "served_traditional": 0.97,
+      "waste_units_retailpulse": 11072.0,
+      "waste_units_traditional": 14789.0,
+      "store_type": "residential"
+    },
+    {
+      "store": "RNC_06",
+      "lost_units_retailpulse": 2164.0,
+      "lost_units_traditional": 3510.0,
+      "served_retailpulse": 0.983,
+      "served_traditional": 0.972,
+      "waste_units_retailpulse": 6343.0,
+      "waste_units_traditional": 7661.0,
+      "store_type": "office"
+    }
+  ]
+}

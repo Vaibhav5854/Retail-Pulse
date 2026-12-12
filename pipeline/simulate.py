@@ -535,6 +535,12 @@ def main() -> int:
         "## Sweets during festival windows, by store type", "", sweets.to_markdown(index=False), "",
         "## Per store", "", stores_tab.to_markdown(index=False), ""])
     (REPO_ROOT / "reports" / "simulation.md").write_text(text, encoding="utf-8")
+    summary = {"start": str(start.date()), "end": str(end.date()), "transfers": not args.no_transfers,
+               "essential_service": scfg["essential_min_service_level"],
+               "kpis": {n: {k: float(v) for k, v in r.items()} for n, r in results.items()},
+               "frontier": frontier.to_dict("records"), "sweets_festivals": sweets.to_dict("records"),
+               "per_store": stores_tab.to_dict("records")}
+    (rnc / "simulation_summary.json").write_text(json.dumps(summary, indent=2, default=float), encoding="utf-8")
 
     if not args.no_db:
         params = {"start": str(start.date()), "end": str(end.date()), "seed": scfg["random_seed"],
