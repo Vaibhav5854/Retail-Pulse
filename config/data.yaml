@@ -62,3 +62,11 @@ forecast:
   backtest:
     n_folds: 4
     fold_days: 28
+  # Machine-learning models (pipeline.train_models). Each model is backtested on the
+  # horizons listed; Random Forest and XGBoost only on 7 days to keep the run short.
+  models:
+    lightgbm: [1, 7, 14]
+    xgboost: [7]
+    random_forest: [7]
+  training_window_days: 365   # learn from the last year before each block (also handles drift)
+  random_forest_max_rows: 400000   # each Random Forest tree learns from a sample this big

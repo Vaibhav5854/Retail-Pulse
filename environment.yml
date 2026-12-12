@@ -14,6 +14,9 @@ dependencies:
   - pytest>=8.0        # tests
   - tabulate           # writes tables in the Markdown reports
   - matplotlib>=3.8    # charts
+  - scikit-learn>=1.4  # Random Forest
+  - lightgbm>=4.0      # gradient boosting, fast on big tables
+  - xgboost>=2.0       # gradient boosting
   - sqlalchemy>=2.0    # talks to PostgreSQL from Python
   - python-dotenv      # reads database settings from .env
   - ipykernel          # lets VS Code notebooks use this environment

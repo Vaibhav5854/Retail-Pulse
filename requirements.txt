@@ -13,3 +13,6 @@ sqlalchemy>=2.0     # talks to PostgreSQL from Python
 python-dotenv       # reads database settings from .env
 psycopg[binary]>=3.1  # PostgreSQL driver
 matplotlib>=3.8
+scikit-learn>=1.4
+lightgbm>=4.0
+xgboost>=2.0
