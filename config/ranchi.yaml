@@ -226,3 +226,12 @@ inventory:
   #   and before a festival the planner adds the city-wide festival boost from the
   #   festival calendar (e.g. sweets x2.5 for Raksha Bandhan) EQUALLY to every store.
   traditional_buffer: 0.2
+
+# ======================================================================
+# TRANSFER OPTIMISATION (Step 25, pipeline.transfers). ASSUMPTIONS.
+# Van costs and capacity come from the "transfers" section near the top.
+# ======================================================================
+transfer_optimisation:
+  shortage_value_factor: 1.0   # cost of a unit left short = lost profit (price - cost) x this.
+                               # Raise it (e.g. 1.5) if you also count the unhappy customer.
+  min_units: 1                 # ignore spare or shortage smaller than this

@@ -16,3 +16,5 @@ matplotlib>=3.8
 scikit-learn>=1.4
 lightgbm>=4.0
 xgboost>=2.0
+pulp>=3.0           # optimisation models
+highspy>=1.7        # HiGHS solver used by PuLP

@@ -25,3 +25,5 @@ dependencies:
       - kaggle>=1.7    # official Kaggle command-line tool (newest version is on pip)
       - six            # some kaggle versions need it but do not install it themselves
       - psycopg[binary]>=3.1   # PostgreSQL driver (binary build works on Windows)
+      - pulp>=3.0      # writes optimisation models (transfers, procurement)
+      - highspy>=1.7   # HiGHS, the free solver that PuLP calls
