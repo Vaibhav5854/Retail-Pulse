@@ -199,3 +199,13 @@ starting_stock:
   cover_days: 4                # enough for about 4 days of average demand...
   perishable_cover_days: 1.5   # ...but only 1.5 days for perishables, so they do not expire
   based_on_first_days: 14      # "average demand" = average expected demand of the first 14 days
+
+# ======================================================================
+# FORECASTING (Step 23, pipeline.ranchi_forecast)
+# 2023-2024 is history; 2025 is forecast month by month, each month using only
+# the days before it (rolling origin, like the Favorita backtest).
+# ======================================================================
+forecast:
+  horizons: [1, 7]            # 1 day ahead (daily orders), 7 days ahead (planning transfers)
+  test_year: 2025
+  min_history_days: 28
