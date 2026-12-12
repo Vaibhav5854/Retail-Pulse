@@ -50,3 +50,15 @@ stockout_flags:
   min_history_days: 28     # need at least 4 weeks of history to judge
   min_run_days: 2          # a single zero day is never flagged
   max_chance: 0.001        # flag if the run had < 0.1% chance of happening normally
+
+# --- Forecasting features (pipeline.features)
+forecast:
+  horizons: [1, 7, 14]      # forecast 1, 7 and 14 days ahead (one feature table per horizon)
+  features_dir: data/processed/features
+  min_history_days: 28      # rows with less history than this before the forecast day are dropped
+  censored_fill_window: 28  # a flagged stockout day is replaced by the average of the 28 days before it
+  # Rolling-origin backtest (pipeline.backtest): the last n_folds x fold_days days are
+  # forecast in blocks, as if the model were used for real, retrained at each block start.
+  backtest:
+    n_folds: 4
+    fold_days: 28

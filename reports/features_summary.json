@@ -1,0 +1,72 @@
+{
+  "data_source": "REAL (Favorita) + derived features",
+  "horizons": {
+    "h1": {
+      "rows": 4519515,
+      "features": 25,
+      "date_range": [
+        "2015-06-30",
+        "2017-08-15"
+      ],
+      "censored_rows": 132248,
+      "file_mb": 89.2
+    },
+    "h7": {
+      "rows": 4483560,
+      "features": 25,
+      "date_range": [
+        "2015-07-06",
+        "2017-08-15"
+      ],
+      "censored_rows": 132069,
+      "file_mb": 87.5
+    },
+    "h14": {
+      "rows": 4442160,
+      "features": 25,
+      "date_range": [
+        "2015-07-13",
+        "2017-08-15"
+      ],
+      "censored_rows": 131611,
+      "file_mb": 89.9
+    }
+  },
+  "trend_check": {
+    "store_transactions_change_pct": 0.4,
+    "our_600_items_units_change_pct": -10.1
+  },
+  "feature_columns": [
+    "store_id",
+    "product_id",
+    "date",
+    "horizon",
+    "y",
+    "is_censored",
+    "lag_h",
+    "lag_same_weekday",
+    "lag_same_weekday_2",
+    "same_weekday_mean_4w",
+    "mean_7d",
+    "mean_28d",
+    "std_28d",
+    "mean_91d",
+    "zero_share_28d",
+    "promo",
+    "promo_share_28d",
+    "day_of_week",
+    "day_of_month",
+    "month",
+    "is_payday",
+    "is_national_holiday",
+    "is_local_holiday",
+    "family",
+    "is_perishable",
+    "cluster",
+    "family_code",
+    "class_code",
+    "store_type_code",
+    "store_transactions_lag",
+    "oil_price_lag"
+  ]
+}

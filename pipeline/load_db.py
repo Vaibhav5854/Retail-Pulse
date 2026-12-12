@@ -415,7 +415,9 @@ def main(argv: list[str] | None = None) -> int:
                     log.info("Data is already loaded. Nothing changed. Use --reload to load it again.")
                     return 0
                 cur.execute(f"TRUNCATE {', '.join(LOADED_TABLES)} RESTART IDENTITY CASCADE")
-                log.info("Old data deleted.")
+                log.info("Old data deleted. This also cleared everything that points to it, "
+                         "including ml.stockout_flags.")
+                log.warning("Next, run again:  python -m pipeline.stockout_flags  and  python -m pipeline.features")
 
             n = load_all(cur, d)
             log.info("Checking the database against the files ...")
